@@ -64,7 +64,7 @@ enum { ST_TITLE, ST_PLAY, ST_END, ST_DEAD };
 #define WIN_BAD  130
 #define MISS_MS  135
 static const s16 lane_px[4]  = { 100, 132, 164, 196 };
-static const u16 lane_btn[4] = { BUTTON_LEFT, BUTTON_DOWN, BUTTON_UP, BUTTON_RIGHT };
+static const u16 lane_btn[4] = { BUTTON_LEFT, BUTTON_DOWN, BUTTON_UP | BUTTON_Y, BUTTON_RIGHT | BUTTON_C };
 
 static Sprite *recv_spr[4], *note_spr[NNOTES], *hero_spr, *rival_spr;
 static u8 note_lane[NNOTES] , recv_f[4];
@@ -176,7 +176,7 @@ int main(bool hardReset)
         if (state == ST_TITLE) {
             put("FRIDAY NIGHT FUNKIN'", 10, 7, PAL1);
             put("DAD BATTLE", 15, 10, PAL3);
-            put("D-PAD: LEFT DOWN UP RIGHT", 7, 15, PAL2);
+            put("D-PAD + Y (UP) + C (RIGHT)", 6, 15, PAL2);
             put("PRESS START", 14, 19, PAL2);
             if (pressed & BUTTON_START) { start_song(); state = ST_PLAY; }
         }
